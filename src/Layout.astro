@@ -17,7 +17,6 @@ const {
     <title>{title} · Pradumn</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <link rel="alternate" type="application/rss+xml" href="/rss.xml" />
   </head>
   <body>
     <a class="skip" href="#main">
@@ -59,7 +58,6 @@ const {
     <footer>
       <span>Pradumn</span>
       <a href="https://github.com/pradumn12">GitHub ↗</a>
-      <a href="/rss.xml">RSS</a>
     </footer>
     <script>
       for (const pre of document.querySelectorAll("pre")) {

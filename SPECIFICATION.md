@@ -101,6 +101,6 @@ Serve the generated output over HTTPS on a static host. Configure the site name 
 
 ## Launch configuration
 
-Use Pradumn as the display name and Technical notes as the homepage title. Link Notes, Topics and About in the header. Include GitHub and RSS in the footer. Follow the system color scheme. Add copy buttons to code blocks and a collapsible contents list for notes with four or more second-level headings.
+Use Pradumn as the display name and Technical notes as the homepage title. Link Notes, Topics and About in the header. Include a GitHub link in the footer. Follow the system color scheme. Add copy buttons to code blocks and a collapsible contents list for notes with four or more second-level headings.
 
 Use the free github.io address and standard public GitHub Actions runners. No paid services are required. See the README for publishing instructions, limits and potential costs.
