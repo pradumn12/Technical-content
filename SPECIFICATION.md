@@ -1,6 +1,6 @@
 # Personal technical notes
 
-Draft 2 · Website specification
+Version 3 · Website specification
 
 ## Purpose
 
@@ -58,7 +58,7 @@ For example, a note titled **Why does the first cache lookup take longer?** coul
 
 ## Proposed implementation
 
-The proposed workflow uses Markdown files in Git. The authoring interface remains open. A browser editor could save the same files and upload images to the note folder.
+Write Markdown files in Git. Use the public repository [Technical-content](https://github.com/pradumn12/Technical-content) and publish with GitHub Actions to GitHub Pages.
 
 Use Astro to generate static HTML from Markdown. Keep styles in plain CSS. Generate a Pagefind search index from published note bodies and metadata after the build. Load search code on demand. Reading, browsing topics and viewing diagrams must work with JavaScript disabled. Hide the search control if it cannot run.
 
@@ -85,7 +85,7 @@ The application stores the result so the next request can reuse it.
 1. Create the folder and copy the template. Require a title, summary, valid update date and at least one topic. Use the title as the page heading.
 2. Write in Markdown. Add fenced Mermaid blocks for flowcharts and sequence diagrams, or upload PNG, JPEG, WebP or sanitized SVG files to the note folder and link them using relative paths. Render Mermaid to SVG at build time with external content disabled. Use the diagram title and description for accessibility and provide the caption in Markdown.
 3. Preview locally with drafts clearly labeled. Check figure labels on mobile and remove credentials, private addresses and sensitive screenshots.
-4. Set `draft: false` to publish. Update the date on meaningful edits. Only explicitly published notes and their referenced assets enter the production build. Keep source files in a private repository.
+4. Set `draft: false` to publish. Update the date on meaningful edits. Only explicitly published notes and their referenced assets enter the production build. The repository is public. Keep sensitive drafts and assets outside Git, including its history.
 5. Run validation and build on changes to the main branch. Reject malformed metadata, broken internal links, missing images and invalid diagrams with the source filename. Keep the last successful deployment live on failure.
 
 Serve the generated output over HTTPS on a static host. Configure the site name and base URL centrally. Give each published page a unique browser title, description and canonical URL. Generate a sitemap for public pages. Document local setup, preview, build and rollback in the project README.
@@ -99,8 +99,8 @@ Serve the generated output over HTTPS on a static host. Configure the site name 
 - Disable JavaScript and follow links from the index to a note and back. Confirm both Mermaid and exported images remain visible.
 - Break an image reference in a test build and verify that publication stops with a useful error.
 
-## Open decisions
+## Launch configuration
 
-Would you prefer to edit Markdown files directly in Git or use a browser editor with an image upload button? Both options produce the same public pages.
+Use Pradumn as the display name and Technical notes as the homepage title. Link Notes, Topics and About in the header. Include GitHub and RSS in the footer. Follow the system color scheme. Add copy buttons to code blocks and a collapsible contents list for notes with four or more second-level headings.
 
-The working title is **Technical Notes**. The author name, domain and hosting provider can be chosen before launch.
+Use the free github.io address and standard public GitHub Actions runners. No paid services are required. See the README for publishing instructions, limits and potential costs.

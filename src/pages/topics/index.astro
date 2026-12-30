@@ -1,0 +1,14 @@
+---
+import Layout from "../../Layout.astro";
+import { topics, notes } from "../../data";
+---
+
+<Layout title="Topics">
+  <h1>Topics</h1>
+  {topics.map((t) => (
+    <p>
+      <a href={"/topics/" + t + "/"}>{t}</a> ·{" "}
+      {notes.filter((n) => n.topics.includes(t)).length}
+    </p>
+  ))}
+</Layout>

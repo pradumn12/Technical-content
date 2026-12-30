@@ -1,0 +1,18 @@
+---
+const { items } = Astro.props;
+---
+
+<section id="list">
+  {items.map((n) => (
+    <section class="entry">
+      <time>
+        {n.label}
+        {n.draft !== false ? " · Draft" : ""}
+      </time>
+      <h2>
+        <a href={n.url}>{n.title}</a>
+      </h2>
+      <p>{n.summary}</p>
+    </section>
+  ))}
+</section>

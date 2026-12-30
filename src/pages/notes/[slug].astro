@@ -1,0 +1,34 @@
+---
+import Layout from "../../Layout.astro";
+import { notes } from "../../data";
+export function getStaticPaths() {
+  return notes.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+}
+const { n } = Astro.props,
+  Body = n.body,
+  sections = n.headers.filter((h) => h.depth === 2);
+---
+
+<Layout title={n.title} description={n.summary} article>
+  <article>
+    <time>{n.label}</time>
+    <h1>{n.title}</h1>
+    <div class="tags">
+      {n.topics.map((t) => (
+        <a href={"/topics/" + t + "/"}>{t}</a>
+      ))}
+    </div>
+    {sections.length >= 4 && (
+      <details>
+        <summary>On this page</summary>
+        {sections.map((h) => (
+          <p>
+            <a href={"#" + h.slug}>{h.text}</a>
+          </p>
+        ))}
+      </details>
+    )}
+    <Body />
+  </article>
+  <a href="/">← All notes</a>
+</Layout>

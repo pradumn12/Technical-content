@@ -1,0 +1,15 @@
+---
+import Layout from "../../Layout.astro";
+import List from "../../List.astro";
+import { topics, notes } from "../../data";
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { topic } }));
+}
+const { topic } = Astro.params;
+---
+
+<Layout title={topic}>
+  <h1>{topic}</h1>
+  <List items={notes.filter((n) => n.topics.includes(topic))} />
+  <a href="/">← All notes</a>
+</Layout>

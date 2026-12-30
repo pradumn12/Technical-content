@@ -1,0 +1,77 @@
+---
+import Layout from "../Layout.astro";
+import List from "../List.astro";
+import { notes } from "../data";
+---
+
+<Layout title="Notes">
+  <h1>Technical notes</h1>
+  <p>
+    A collection of things I’m learning about software engineering, distributed
+    systems and databases.
+  </p>
+  <form hidden role="search">
+    <svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      aria-hidden="true"
+    >
+      <circle cx="10" cy="10" r="7" />
+      <path d="m15 15 6 6" />
+    </svg>
+    <input type="search" aria-label="Search notes" placeholder="Search notes" />
+  </form>
+  <div hidden id="empty" role="status">
+    No matching notes. <button>Clear search</button>
+  </div>
+  <List items={notes} />
+  <script>
+    const form = document.querySelector("form")!,
+      field = form.querySelector("input")!,
+      empty = document.querySelector<HTMLElement>("#empty")!;
+    const rows = [...document.querySelectorAll<HTMLElement>(".entry")];
+    form.onsubmit = (e) => e.preventDefault();
+    empty.querySelector("button")!.onclick = () => {
+      field.value = "";
+      field.focus();
+      field.dispatchEvent(new Event("input"));
+    };
+    const path = "/Technical-content/pagefind/pagefind.js";
+    form.hidden = import.meta.env.DEV;
+    field.oninput = async () => {
+      const q = field.value.trim();
+      let hits: string[] = [];
+      try {
+        if (q) {
+          const engine = await import(/* @vite-ignore */ path);
+          const result = await engine.search(q);
+          hits = await Promise.all(
+            result.results.map(async (r) => (await r.data()).url),
+          );
+        }
+        if (q !== field.value.trim()) return;
+        rows.forEach(
+          (row) =>
+            (row.hidden =
+              !!q &&
+              !hits.some((url) =>
+                url.endsWith(
+                  row
+                    .querySelector("a")!
+                    .pathname.replace("/Technical-content", ""),
+                ),
+              )),
+        );
+        empty.hidden = !q || rows.some((row) => !row.hidden);
+      } catch {
+        form.hidden = true;
+        rows.forEach((row) => (row.hidden = false));
+        empty.hidden = true;
+      }
+    };
+  </script>
+</Layout>

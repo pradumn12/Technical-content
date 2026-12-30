@@ -1,0 +1,81 @@
+---
+import "@fontsource/eb-garamond/latin-400.css";
+import "@fontsource/eb-garamond/latin-500.css";
+import "./style.css";
+const {
+  title,
+  description = "Notes on software engineering, databases and distributed systems.",
+  article,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Pradumn</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <a class="brand" href="/">
+        Pradumn
+      </a>
+      <nav>
+        {[
+          ["/", "Notes"],
+          ["/topics/", "Topics"],
+          ["/about/", "About"],
+        ].map(([url, name]) => (
+          <a
+            href={url}
+            aria-current={
+              (
+                url === "/"
+                  ? Astro.url.pathname.replace("/Technical-content", "") ===
+                      "/" || article
+                  : Astro.url.pathname
+                      .replace("/Technical-content", "")
+                      .startsWith(url)
+              )
+                ? "page"
+                : undefined
+            }
+          >
+            {name}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" data-pagefind-body={article || undefined}>
+      <slot />
+    </main>
+    <footer>
+      <span>Pradumn</span>
+      <a href="https://github.com/pradumn12">GitHub ↗</a>
+      <a href="/rss.xml">RSS</a>
+    </footer>
+    <script>
+      for (const pre of document.querySelectorAll("pre")) {
+        const b = document.createElement("button");
+        b.textContent = "Copy code";
+        b.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(pre.innerText);
+            b.textContent = "Copied";
+          } catch {
+            b.textContent = "Select code to copy";
+          }
+          setTimeout(() => (b.textContent = "Copy code"), 1800);
+        };
+        pre.before(b);
+      }
+    </script>
+  </body>
+</html>
